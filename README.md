@@ -1,26 +1,21 @@
+[![JVM Internals. See what Java really does with your code. 23 lessons, with more coming.](docs/images/banner.png)](lessons/part-0-the-machine/00-setup-and-toolchain.md)
+
 <div align="center">
 
-# JVM Internals
+**A free course on what the JVM does with your code.**<br>
+23 lessons are ready, each with a quiz. Garbage collection and observability are coming.
 
-### What the JVM actually does with your code
+### [Start with lesson 00 →](lessons/part-0-the-machine/00-setup-and-toolchain.md)
 
-**33 lessons · a quiz in every lesson · one final exam**
-
-[![Java](https://img.shields.io/badge/Java-25_LTS-f0196a?style=for-the-badge&logo=openjdk&logoColor=white)](https://openjdk.org/projects/jdk/25/)
-[![Lessons](https://img.shields.io/badge/lessons-23_of_33-f0196a?style=for-the-badge&logo=bookstack&logoColor=white)](lessons/README.md)
-[![Sequel](https://img.shields.io/badge/sequel_to-concurreny--multithreading-12121f?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dancan254/concurreny-multithreading)
-
-[**Start the course →**](lessons/README.md) &nbsp;·&nbsp; [Course index](lessons/README.md) &nbsp;·&nbsp; [The concurrency course ←](https://github.com/Dancan254/concurreny-multithreading)
+[The path](#the-path) · [Run a sample](#run-any-sample-in-one-command) · [All lessons](lessons/README.md) · [Concurrency course](https://github.com/Dancan254/concurreny-multithreading)
 
 </div>
-
----
 
 ## Why this course
 
 Most JVM material starts at "tune the heap" and never explains what a heap *is*. This course is the sequel to [Java Concurrency & Multithreading](https://github.com/Dancan254/concurreny-multithreading): that course answered *how do threads behave?* — this one answers *what is the JVM doing underneath all of that?*
 
-You **read real `javap` output**, **break things on purpose** (trigger every `OutOfMemoryError` flavor, force a live JIT deoptimization, leak a classloader until Metaspace fills), and only then learn the mechanism that explains what you just saw. By the time you reach JFR and instrumentation agents, you know exactly what each tool is looking at.
+You **read real `javap` output**, **break things on purpose** (trigger every `OutOfMemoryError` flavor, force a live JIT deoptimization, leak a classloader until Metaspace fills), and only then learn the mechanism that explains what you just saw. The parts on garbage collection, JFR and instrumentation agents are still being written.
 
 ```text
 Exception in thread "main" java.lang.OutOfMemoryError: Metaspace
@@ -45,33 +40,16 @@ Almost every sample is **one self-contained file**. No IDE, no project setup: `j
 <td width="33%" valign="top">
 
 ### Check yourself
-Every lesson ends with exercises, the **common mistakes that bite in production**, and a quiz with hidden answers. A 30-question exam closes the course.
+Every lesson ends with exercises, the **common mistakes that bite in production**, and a quiz with hidden answers. A 30-question exam is planned for the end.
 
 </td>
 </tr>
 </table>
 
----
-
 ## The path
 
-```mermaid
-flowchart LR
-    P0["Part 0<br/>The machine"] --> P1["Part 1<br/>Bytecode"]
-    P1 --> P2["Part 2<br/>Classloading & linking"]
-    P2 --> P3["Part 3<br/>Memory"]
-    P3 --> P4["Part 4<br/>Execution engine"]
-    P4 --> P5["Part 5<br/>Garbage collection"]
-    P5 --> P6["Part 6<br/>Observability & sharp edges"]
+![Seven parts, from 0 to 6: the machine, bytecode, classloading, memory and the execution engine are ready. Garbage collection and observability are coming soon.](docs/images/roadmap.png)
 
-    style P0 fill:#12121f,stroke:#f0196a,color:#fff
-    style P1 fill:#12121f,stroke:#f0196a,color:#fff
-    style P2 fill:#12121f,stroke:#f0196a,color:#fff
-    style P3 fill:#12121f,stroke:#f0196a,color:#fff
-    style P4 fill:#12121f,stroke:#f0196a,color:#fff
-    style P5 fill:#12121f,stroke:#f0196a,color:#fff
-    style P6 fill:#f0196a,stroke:#f0196a,color:#fff
-```
 
 <details open>
 <summary><b>Part 0 · The machine</b></summary>
@@ -162,8 +140,6 @@ flowchart LR
 
 </details>
 
----
-
 ## Run any sample in one command
 
 All you need is **JDK 25**.
@@ -185,8 +161,6 @@ void main() {
 > **Two exceptions.** Part 1 (lessons 02–06) dissects the `.class` file itself, so those samples are **explicitly declared classes** compiled with `javac` — compact source files would hide the very class declaration under the microscope. And lessons 06, 13 and 22 use the third-party libraries ASM, JOL and JMH, which live in the single Maven module `labs/`.
 
 Every lesson prints its **exact run command, JVM flags included**. A flag is fully explained the first time it appears and only referenced afterwards.
-
----
 
 ## How every lesson is built
 
@@ -213,8 +187,6 @@ A taste of the quizzes:
 >
 > </details>
 
----
-
 ## Every sample is verified
 
 Every program in the course was run on JDK 25 (OpenJDK/HotSpot), and every output block in the lessons comes from a real run, not from memory. Where output changes from run to run (addresses, JIT and GC logs, bootstrap-method details), the lesson says so next to the captured output.
@@ -229,8 +201,6 @@ Every program in the course was run on JDK 25 (OpenJDK/HotSpot), and every outpu
 | ASM | Generating bytecode | Lesson 06 (`labs/`) |
 | JFR · `jcmd` | Observability | Part 6 |
 
----
-
 ## Repository layout
 
 ```text
@@ -241,14 +211,10 @@ jvm-internals/
 │   ├── part-1-bytecode/
 │   ├── part-2-classloading/
 │   ├── part-3-memory/
-│   ├── part-4-execution-engine/
-│   ├── part-5-garbage-collection/
-│   └── part-6-observability/
+│   └── part-4-execution-engine/
 ├── labs/                          ← the only Maven module: JOL + JMH + ASM
-└── docs/                          ← long-form deep dives, where a topic outgrows its lesson
+└── docs/images/                   ← pictures for this page
 ```
-
----
 
 ## Further reading
 
@@ -267,3 +233,7 @@ If this helped you finally read a `javap` dump, give the repo a star.
 [**Start with Lesson 00 →**](lessons/part-0-the-machine/00-setup-and-toolchain.md)
 
 </div>
+
+## Who made this
+
+**Ian Dancan** ([@your_javaguy](https://www.youtube.com/@your_javaguy)), a backend engineer in Nairobi who teaches Java and Spring Boot.
